@@ -70,11 +70,11 @@ const MOCK_PROFILE: GitHubProfileAnalytics = {
       isExternal: false,
     },
   ],
-  heatmap: [
-    { date: '2026-12-01', count: 3, level: 2 },
-    { date: '2026-12-02', count: 6, level: 4 },
-    { date: '2026-12-03', count: 2, level: 1 },
-  ],
+  heatmap: Array.from({ length: 182 }, (_, i) => ({
+    date: `2026-${String(Math.floor(i / 30) + 1).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`,
+    count: i % 6,
+    level: (i % 5) as 0 | 1 | 2 | 3 | 4,
+  })),
   dataSource: 'github-rest-fallback',
   warnings: [],
   rateLimit: { limit: 60, remaining: 58, resetAt: '2026-12-06T08:00:00Z', authenticated: false },
@@ -258,6 +258,12 @@ test.describe('BadgeForge End-to-End Flow', () => {
     await installApiMocks(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
+
+    await expect(page.getByText('Contribution Activity Heatmap')).toBeVisible();
+    const overviewOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overviewOverflow).toBe(false);
 
     await expect(page.getByRole('button', { name: /Open navigation menu/i })).toBeVisible();
     await page.getByRole('button', { name: /Open navigation menu/i }).click();
