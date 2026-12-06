@@ -1,0 +1,16 @@
+{
+  "name": "BadgeForge — GitHub Achievement Tracker",
+  "short_name": "BadgeForge",
+  "description": "Track GitHub achievements, generate contribution roadmaps, analyze repository health, and discover open-source issues.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
