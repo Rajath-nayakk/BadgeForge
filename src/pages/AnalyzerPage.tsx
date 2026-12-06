@@ -9,14 +9,7 @@ import {
   Star,
   XCircle,
 } from 'lucide-react';
-import {
-  Bar,
-  BarChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getRepoHealthReport } from '../client/api';
 import { parseOwnerRepoInput } from '../server/validation';
 import type { RepoHealthReport } from '../shared/types';
@@ -125,7 +118,8 @@ export function AnalyzerPage() {
           Repository Health Analyzer
         </h1>
         <p className="text-sm bf-muted mt-1">
-          Inspect 10 OSS readiness indicators across documentation, CI workflows, templates, licensing, and releases.
+          Inspect 10 OSS readiness indicators across documentation, CI workflows, templates,
+          licensing, and releases.
         </p>
       </div>
 
@@ -258,10 +252,7 @@ export function AnalyzerPage() {
                             aria-hidden="true"
                           />
                         ) : (
-                          <XCircle
-                            className="h-4 w-4 text-amber-400 shrink-0"
-                            aria-hidden="true"
-                          />
+                          <XCircle className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
                         )}
                         <h3 className="text-sm font-semibold">{ind.label}</h3>
                       </div>
@@ -312,7 +303,8 @@ export function AnalyzerPage() {
                 </h2>
                 {report.recommendations.length === 0 ? (
                   <p className="text-xs text-emerald-300">
-                    All 10 health indicators passed! Focus on releasing tags, triaging issues, and growing organic stars.
+                    All 10 health indicators passed! Focus on releasing tags, triaging issues, and
+                    growing organic stars.
                   </p>
                 ) : (
                   <ul className="space-y-2 text-xs">

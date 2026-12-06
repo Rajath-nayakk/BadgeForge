@@ -15,7 +15,11 @@ export function generateDeveloperRoadmap(
   const closestBadge =
     badgeEvals
       .filter((e) => e.nextTier !== null && e.definition.id !== 'public-sponsor')
-      .sort((a, b) => b.progressPercent - a.progressPercent || a.definition.name.localeCompare(b.definition.name))[0] ||
+      .sort(
+        (a, b) =>
+          b.progressPercent - a.progressPercent ||
+          a.definition.name.localeCompare(b.definition.name),
+      )[0] ||
     badgeEvals[0] ||
     null;
 
@@ -112,7 +116,8 @@ export function generateDeveloperRoadmap(
         repo: repo.fullName,
         url: repo.url,
         reason: 'Missing OSI License',
-        suggestion: 'Add an MIT or Apache-2.0 LICENSE file so contributors and adopters can legally use your project.',
+        suggestion:
+          'Add an MIT or Apache-2.0 LICENSE file so contributors and adopters can legally use your project.',
       });
     } else if ((repo.topics?.length || 0) < 3) {
       repoImprovements.push({
@@ -126,7 +131,8 @@ export function generateDeveloperRoadmap(
         repo: repo.fullName,
         url: repo.url,
         reason: 'GitHub Discussions disabled',
-        suggestion: 'Enable Discussions Q&A so community users can ask setup questions and grow project engagement.',
+        suggestion:
+          'Enable Discussions Q&A so community users can ask setup questions and grow project engagement.',
       });
     }
     if (repoImprovements.length >= 5) break;

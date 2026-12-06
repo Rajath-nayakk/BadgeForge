@@ -12,14 +12,7 @@ import {
   Star,
   Users,
 } from 'lucide-react';
-import {
-  Bar,
-  BarChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useAppContext } from '../client/AppContext';
 import { AchievementCard } from '../components/AchievementCard';
 import { AchievementDetailModal } from '../components/AchievementDetailModal';
@@ -179,7 +172,11 @@ export function OverviewPage() {
             onClick={() => void copyShare()}
             className="inline-flex items-center gap-1.5 rounded-lg bf-elevated px-3 py-2 text-xs font-medium hover:border-cyan-500/40"
           >
-            {copiedLink ? <Copy className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
+            {copiedLink ? (
+              <Copy className="h-3.5 w-3.5 text-emerald-400" />
+            ) : (
+              <Share2 className="h-3.5 w-3.5" />
+            )}
             {copiedLink ? 'Share Link Copied' : 'Share Progress'}
           </button>
           <button
@@ -188,7 +185,10 @@ export function OverviewPage() {
             disabled={loading}
             className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
             Refresh
           </button>
         </div>
@@ -238,7 +238,11 @@ export function OverviewPage() {
           ) : (
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={languages.slice(0, 5)} layout="vertical" margin={{ left: 10, right: 16 }}>
+                <BarChart
+                  data={languages.slice(0, 5)}
+                  layout="vertical"
+                  margin={{ left: 10, right: 16 }}
+                >
                   <XAxis type="number" hide />
                   <YAxis
                     dataKey="name"
@@ -318,7 +322,10 @@ export function OverviewPage() {
 
           <div className="divide-y bf-border">
             {pagedRepos.map((repo) => (
-              <div key={repo.fullName} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+              <div
+                key={repo.fullName}
+                className="py-2.5 flex items-center justify-between gap-3 text-xs"
+              >
                 <div className="min-w-0">
                   <a
                     href={repo.url}
@@ -328,7 +335,9 @@ export function OverviewPage() {
                   >
                     {repo.name}
                   </a>
-                  <p className="bf-muted truncate">{repo.description || 'No description provided'}</p>
+                  <p className="bf-muted truncate">
+                    {repo.description || 'No description provided'}
+                  </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0 font-mono bf-muted">
                   {repo.language && <span>{repo.language}</span>}

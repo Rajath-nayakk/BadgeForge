@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { evaluateAchievements } from '../../src/engines/achievementTracker';
 import type { GitHubProfileAnalytics } from '../../src/shared/types';
 
-function makeMockAnalytics(overrides: Partial<GitHubProfileAnalytics['stats']> = {}): GitHubProfileAnalytics {
+function makeMockAnalytics(
+  overrides: Partial<GitHubProfileAnalytics['stats']> = {},
+): GitHubProfileAnalytics {
   return {
     user: {
       login: 'dev-user',

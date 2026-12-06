@@ -79,7 +79,8 @@ function getMetricValue(
         return {
           value: 0,
           status: 'manual-check',
-          label: 'Requires GraphQL token or manual profile check (REST mode cannot query accepted Discussion answers)',
+          label:
+            'Requires GraphQL token or manual profile check (REST mode cannot query accepted Discussion answers)',
           actions: [
             'Search active open-source repositories with Discussions enabled (excluding github.com/orgs/community).',
             'Reproduce the issue and post an accurate, verifiable answer in Q&A discussions.',
@@ -116,7 +117,8 @@ function getMetricValue(
       return {
         value: 0,
         status: 'manual-check',
-        label: 'Check GitHub profile Achievements tab directly (API does not expose earned badge list)',
+        label:
+          'Check GitHub profile Achievements tab directly (API does not expose earned badge list)',
         actions: [
           'If not yet unlocked, resolve a real minor issue with a tested fix and close it cleanly.',
         ],
@@ -187,9 +189,7 @@ function getMetricValue(
   }
 }
 
-export function evaluateAchievements(
-  analytics: GitHubProfileAnalytics,
-): EvaluatedAchievement[] {
+export function evaluateAchievements(analytics: GitHubProfileAnalytics): EvaluatedAchievement[] {
   const evaluatedAt = new Date().toISOString();
 
   return ACHIEVEMENT_CATALOG.map((definition) => {

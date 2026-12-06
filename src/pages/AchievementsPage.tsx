@@ -22,8 +22,10 @@ export function AchievementsPage() {
             GitHub Achievements Database
           </h1>
           <p className="text-sm bf-muted mt-1">
-            Official badge rules, community-reported tier thresholds, and transparent API progress for{' '}
-            <span className="font-mono text-cyan-400">@{analytics?.user.login || 'developer'}</span>.
+            Official badge rules, community-reported tier thresholds, and transparent API progress
+            for{' '}
+            <span className="font-mono text-cyan-400">@{analytics?.user.login || 'developer'}</span>
+            .
           </p>
         </div>
 
@@ -43,7 +45,9 @@ export function AchievementsPage() {
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-3 py-1.5 transition ${
-                tab === t.id ? 'bg-cyan-500 text-slate-950 font-semibold' : 'bf-muted hover:text-white'
+                tab === t.id
+                  ? 'bg-cyan-500 text-slate-950 font-semibold'
+                  : 'bf-muted hover:text-white'
               }`}
             >
               {t.label}
@@ -55,7 +59,10 @@ export function AchievementsPage() {
       <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-4 text-xs flex items-start gap-2.5">
         <ShieldAlert className="h-4 w-4 text-indigo-300 shrink-0 mt-0.5" aria-hidden="true" />
         <p className="bf-muted">
-          <strong className="text-indigo-200">Truthfulness Guarantee:</strong> GitHub REST and GraphQL APIs do not expose a direct badge-inventory endpoint. Progress cards below clearly separate <em>API Estimates</em> from <em>Manual Checks</em> and never fabricate unlocked badges.
+          <strong className="text-indigo-200">Truthfulness Guarantee:</strong> GitHub REST and
+          GraphQL APIs do not expose a direct badge-inventory endpoint. Progress cards below clearly
+          separate <em>API Estimates</em> from <em>Manual Checks</em> and never fabricate unlocked
+          badges.
         </p>
       </div>
 
@@ -68,7 +75,12 @@ export function AchievementsPage() {
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((item, idx) => (
-            <AchievementCard key={item.definition.id} item={item} index={idx} onSelect={setSelected} />
+            <AchievementCard
+              key={item.definition.id}
+              item={item}
+              index={idx}
+              onSelect={setSelected}
+            />
           ))}
         </div>
       )}
@@ -76,7 +88,8 @@ export function AchievementsPage() {
       {tab === 'retired' && (
         <div className="rounded-xl bf-card p-4 text-xs bf-muted flex items-center gap-2">
           <History className="h-4 w-4 shrink-0" aria-hidden="true" />
-          Retired badges (Arctic Code Vault, Mars 2020) and unreleased experimental assets are displayed purely for educational history.
+          Retired badges (Arctic Code Vault, Mars 2020) and unreleased experimental assets are
+          displayed purely for educational history.
         </div>
       )}
 

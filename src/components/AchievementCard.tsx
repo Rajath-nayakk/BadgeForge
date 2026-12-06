@@ -18,7 +18,11 @@ export function AchievementCard({
     definition.category === 'retired'
       ? { label: 'Retired / Unreleased', cls: 'bg-slate-700/60 text-slate-300', Icon: Clock }
       : verificationStatus === 'verified'
-        ? { label: 'Verified Unlocked', cls: 'bg-emerald-500/20 text-emerald-300', Icon: CheckCircle2 }
+        ? {
+            label: 'Verified Unlocked',
+            cls: 'bg-emerald-500/20 text-emerald-300',
+            Icon: CheckCircle2,
+          }
         : verificationStatus === 'estimated'
           ? { label: 'API Estimate', cls: 'bg-cyan-500/20 text-cyan-300', Icon: Award }
           : { label: 'Manual Check', cls: 'bg-amber-500/20 text-amber-300', Icon: HelpCircle };

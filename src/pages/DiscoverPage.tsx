@@ -54,7 +54,8 @@ export function DiscoverPage() {
           Open-Source Opportunity Finder
         </h1>
         <p className="text-sm bf-muted mt-1">
-          Discover unassigned open issues matching your skills. Read repository guidelines before opening a PR.
+          Discover unassigned open issues matching your skills. Read repository guidelines before
+          opening a PR.
         </p>
       </div>
 
@@ -209,10 +210,7 @@ export function DiscoverPage() {
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
                 <div className="flex flex-wrap gap-1.5">
                   {item.labels.slice(0, 4).map((l) => (
-                    <span
-                      key={l}
-                      className="rounded-full bf-elevated px-2 py-0.5 font-medium"
-                    >
+                    <span key={l} className="rounded-full bf-elevated px-2 py-0.5 font-medium">
                       {l}
                     </span>
                   ))}

@@ -166,7 +166,9 @@ function buildRecentDayGrid(countsByDate: Map<string, number>, days = 182): Cont
   }
 
   for (let offset = days - 1; offset >= 0; offset--) {
-    const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - offset));
+    const d = new Date(
+      Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - offset),
+    );
     const dateKey = d.toISOString().slice(0, 10);
     const count = countsByDate.get(dateKey) || 0;
     result.push({ date: dateKey, count, level: toLevel(count, maxCount) });
@@ -208,7 +210,10 @@ export async function fetchGitHubProfileAnalytics(
     forks: r.forks_count || 0,
     openIssues: r.open_issues_count || 0,
     language: r.language,
-    license: r.license?.spdx_id && r.license.spdx_id !== 'NOASSERTION' ? r.license.spdx_id : r.license?.name || null,
+    license:
+      r.license?.spdx_id && r.license.spdx_id !== 'NOASSERTION'
+        ? r.license.spdx_id
+        : r.license?.name || null,
     topics: Array.isArray(r.topics) ? r.topics : [],
     isFork: Boolean(r.fork),
     isArchived: Boolean(r.archived),
@@ -280,7 +285,9 @@ export async function fetchGitHubProfileAnalytics(
             contributionsCollection: {
               contributionCalendar: {
                 totalContributions: number;
-                weeks: Array<{ contributionDays: Array<{ date: string; contributionCount: number }> }>;
+                weeks: Array<{
+                  contributionDays: Array<{ date: string; contributionCount: number }>;
+                }>;
               };
             };
             pullRequests: {
@@ -294,7 +301,10 @@ export async function fetchGitHubProfileAnalytics(
             };
             openIssues: { totalCount: number };
             closedIssues: { totalCount: number };
-            repositoryDiscussionComments: { totalCount: number; nodes: Array<{ isAnswer: boolean }> };
+            repositoryDiscussionComments: {
+              totalCount: number;
+              nodes: Array<{ isAnswer: boolean }>;
+            };
           };
         };
       }>(`${GITHUB_API}/graphql`, token, {
@@ -319,7 +329,9 @@ export async function fetchGitHubProfileAnalytics(
           mergedAt: pr.mergedAt,
           isExternal: pr.repository.owner.login.toLowerCase() !== user.login.toLowerCase(),
         }));
-        const acceptedAnswers = uData.repositoryDiscussionComments.nodes.filter((c) => c.isAnswer).length;
+        const acceptedAnswers = uData.repositoryDiscussionComments.nodes.filter(
+          (c) => c.isAnswer,
+        ).length;
 
         return {
           user: {
@@ -345,7 +357,8 @@ export async function fetchGitHubProfileAnalytics(
             externalMergedPrsCount: recentMergedPrs.filter((p) => p.isExternal).length,
             openIssuesCount: uData.openIssues.totalCount,
             closedIssuesCount: uData.closedIssues.totalCount,
-            totalContributionsLastYear: uData.contributionsCollection.contributionCalendar.totalContributions,
+            totalContributionsLastYear:
+              uData.contributionsCollection.contributionCalendar.totalContributions,
             discussionCommentsCount: uData.repositoryDiscussionComments.totalCount,
             acceptedAnswersCount: acceptedAnswers,
             coAuthoredMergedPrsKnown: null,
@@ -399,7 +412,9 @@ export async function fetchGitHubProfileAnalytics(
       };
     });
   } catch (err) {
-    warnings.push(`Merged PR search limited: ${err instanceof Error ? err.message : 'unavailable'}`);
+    warnings.push(
+      `Merged PR search limited: ${err instanceof Error ? err.message : 'unavailable'}`,
+    );
   }
 
   try {
@@ -501,7 +516,12 @@ export async function analyzeRepoHealth(
   let docsNames = new Set<string>();
   if (rootNames.has('.github')) {
     try {
-      const { data: ghDir } = await fetchGitHub<Array<{ name: string }>>(`${baseUrl}/contents/.github`, token, {}, 0);
+      const { data: ghDir } = await fetchGitHub<Array<{ name: string }>>(
+        `${baseUrl}/contents/.github`,
+        token,
+        {},
+        0,
+      );
       docsNames = new Set(ghDir.map((f) => f.name.toLowerCase()));
     } catch {
       // Optional .github listing
@@ -510,7 +530,8 @@ export async function analyzeRepoHealth(
 
   const hasReadme = readmeRes.status === 'fulfilled' || rootNames.has('readme.md');
   const readmeSize = readmeRes.status === 'fulfilled' ? readmeRes.value.data.size : 0;
-  const hasLicense = Boolean(repoData.license) || rootNames.has('license') || rootNames.has('license.md');
+  const hasLicense =
+    Boolean(repoData.license) || rootNames.has('license') || rootNames.has('license.md');
   const hasContributing = rootNames.has('contributing.md') || docsNames.has('contributing.md');
   const hasSecurity = rootNames.has('security.md') || docsNames.has('security.md');
   const hasTestsDir =
@@ -518,7 +539,8 @@ export async function analyzeRepoHealth(
     rootNames.has('test') ||
     rootNames.has('__tests__') ||
     rootNames.has('spec');
-  const workflowCount = workflowsRes.status === 'fulfilled' ? workflowsRes.value.data.total_count : 0;
+  const workflowCount =
+    workflowsRes.status === 'fulfilled' ? workflowsRes.value.data.total_count : 0;
   const latestReleaseTag =
     releasesRes.status === 'fulfilled' && releasesRes.value.data.length > 0
       ? releasesRes.value.data[0]!.tag_name
@@ -537,11 +559,12 @@ export async function analyzeRepoHealth(
       weight: 15,
       earned: hasReadme ? (readmeSize >= 800 ? 15 : 10) : 0,
       details: hasReadme ? `README present (${readmeSize} bytes)` : 'No README detected',
-      recommendation: hasReadme && readmeSize < 800
-        ? 'Expand README.md with architecture notes, setup commands, screenshots, and usage examples.'
-        : !hasReadme
-          ? 'Add a clear README.md with overview, installation, usage, and screenshots.'
-          : undefined,
+      recommendation:
+        hasReadme && readmeSize < 800
+          ? 'Expand README.md with architecture notes, setup commands, screenshots, and usage examples.'
+          : !hasReadme
+            ? 'Add a clear README.md with overview, installation, usage, and screenshots.'
+            : undefined,
     },
     {
       id: 'license',
@@ -552,7 +575,9 @@ export async function analyzeRepoHealth(
       details: hasLicense
         ? `Licensed (${repoData.license?.spdx_id || repoData.license?.name || 'Present'})`
         : 'No license detected',
-      recommendation: !hasLicense ? 'Add an OSI-approved LICENSE file (e.g., MIT or Apache-2.0).' : undefined,
+      recommendation: !hasLicense
+        ? 'Add an OSI-approved LICENSE file (e.g., MIT or Apache-2.0).'
+        : undefined,
     },
     {
       id: 'contributing',
@@ -571,7 +596,9 @@ export async function analyzeRepoHealth(
       passed: hasTestsDir,
       weight: 15,
       earned: hasTestsDir ? 15 : 0,
-      details: hasTestsDir ? 'Dedicated tests/test/spec directory detected' : 'No top-level tests directory detected',
+      details: hasTestsDir
+        ? 'Dedicated tests/test/spec directory detected'
+        : 'No top-level tests directory detected',
       recommendation: !hasTestsDir
         ? 'Add unit/integration tests under tests/ so regressions are caught automatically.'
         : undefined,
@@ -582,10 +609,14 @@ export async function analyzeRepoHealth(
       passed: workflowCount > 0,
       weight: 15,
       earned: workflowCount > 0 ? 15 : 0,
-      details: workflowCount > 0 ? `${workflowCount} GitHub Actions workflow(s) active` : 'No GitHub Actions workflows',
-      recommendation: workflowCount === 0
-        ? 'Add .github/workflows/ci.yml running lint, typecheck, test, and build on every PR.'
-        : undefined,
+      details:
+        workflowCount > 0
+          ? `${workflowCount} GitHub Actions workflow(s) active`
+          : 'No GitHub Actions workflows',
+      recommendation:
+        workflowCount === 0
+          ? 'Add .github/workflows/ci.yml running lint, typecheck, test, and build on every PR.'
+          : undefined,
     },
     {
       id: 'activity',
@@ -594,7 +625,9 @@ export async function analyzeRepoHealth(
       weight: 10,
       earned: recentlyActive && !repoData.archived ? 10 : 0,
       details: `Last pushed ${daysSincePush} day(s) ago${repoData.archived ? ' (Archived)' : ''}`,
-      recommendation: !recentlyActive ? 'Verify dependencies and keep main active with routine maintenance.' : undefined,
+      recommendation: !recentlyActive
+        ? 'Verify dependencies and keep main active with routine maintenance.'
+        : undefined,
     },
     {
       id: 'issues',
@@ -610,8 +643,12 @@ export async function analyzeRepoHealth(
       passed: Boolean(latestReleaseTag),
       weight: 10,
       earned: latestReleaseTag ? 10 : 0,
-      details: latestReleaseTag ? `Latest release: ${latestReleaseTag}` : 'No published GitHub Releases yet',
-      recommendation: !latestReleaseTag ? 'Publish a semantic version tag and release notes (e.g. v1.0.0).' : undefined,
+      details: latestReleaseTag
+        ? `Latest release: ${latestReleaseTag}`
+        : 'No published GitHub Releases yet',
+      recommendation: !latestReleaseTag
+        ? 'Publish a semantic version tag and release notes (e.g. v1.0.0).'
+        : undefined,
     },
     {
       id: 'security',
@@ -620,7 +657,9 @@ export async function analyzeRepoHealth(
       weight: 5,
       earned: hasSecurity ? 5 : 0,
       details: hasSecurity ? 'SECURITY.md configured' : 'Missing SECURITY.md',
-      recommendation: !hasSecurity ? 'Add SECURITY.md with private vulnerability reporting instructions.' : undefined,
+      recommendation: !hasSecurity
+        ? 'Add SECURITY.md with private vulnerability reporting instructions.'
+        : undefined,
     },
     {
       id: 'community',
@@ -723,7 +762,12 @@ export async function discoverOssOpportunities(
   if (rateLimit.remaining > 10) {
     await Promise.allSettled(
       uniqueRepos.map(async (fullName) => {
-        const res = await fetchGitHub<RawGitHubRepo>(`${GITHUB_API}/repos/${fullName}`, token, {}, 0);
+        const res = await fetchGitHub<RawGitHubRepo>(
+          `${GITHUB_API}/repos/${fullName}`,
+          token,
+          {},
+          0,
+        );
         repoMetaMap.set(fullName, {
           stars: res.data.stargazers_count,
           license: res.data.license?.spdx_id || res.data.license?.name || null,
