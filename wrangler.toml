@@ -1,0 +1,9 @@
+name = "badgeforge"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "badgeforge-db"
+database_id = "edc0786f-4f52-4b34-941e-3fc39b5ac040"
+migrations_dir = "migrations"
