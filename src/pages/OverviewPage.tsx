@@ -216,7 +216,7 @@ export function OverviewPage() {
 
       {/* Contribution Heatmap + Language Chart */}
       <section className="grid lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 rounded-2xl bf-card p-5 space-y-4">
+        <div className="lg:col-span-2 min-w-0 rounded-2xl bf-card p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-semibold">Contribution Activity Heatmap</h2>
@@ -228,7 +228,7 @@ export function OverviewPage() {
           <ContributionHeatmap days={heatmap} />
         </div>
 
-        <div className="rounded-2xl bf-card p-5 flex flex-col">
+        <div className="min-w-0 rounded-2xl bf-card p-5 flex flex-col">
           <h2 className="text-base font-semibold">Top Languages</h2>
           <p className="text-xs bf-muted mb-3">Across {nonForkRepos.length} owned repositories</p>
           {languages.length === 0 ? (
@@ -294,7 +294,7 @@ export function OverviewPage() {
 
       {/* Owned Repositories + Recent Merged PRs */}
       <section className="grid lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl bf-card p-5 space-y-4">
+        <div className="min-w-0 rounded-2xl bf-card p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold">Owned Repositories</h2>
             <div className="flex items-center gap-2 text-xs">
@@ -348,7 +348,7 @@ export function OverviewPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl bf-card p-5 space-y-4">
+        <div className="min-w-0 rounded-2xl bf-card p-5 space-y-4">
           <h2 className="text-base font-semibold">Recent Merged Pull Requests</h2>
           {recentMergedPrs.length === 0 ? (
             <p className="text-xs bf-muted">No recent public merged pull requests found.</p>

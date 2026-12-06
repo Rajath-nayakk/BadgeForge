@@ -239,7 +239,10 @@ export function SidebarLayout({ children }: { children: ReactNode }) {
           </form>
         </div>
 
-        <main id="main-content" className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main
+          id="main-content"
+          className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto"
+        >
           {children}
         </main>
       </div>
