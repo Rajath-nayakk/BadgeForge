@@ -302,4 +302,39 @@ describe('BadgeForge Dashboard UI', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Repo Showcase & Collab/i }));
     expect(screen.getByText(/Showcase a Repository or Find Collaborators/i)).toBeInTheDocument();
   });
+
+  it('exports a structured JSON audit report from Repo Health Analyzer', async () => {
+    mockSuccessFetch();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getAllByText(/Rajath Nayak/i).length).toBeGreaterThan(0);
+    });
+
+    fireEvent.click(screen.getAllByRole('link', { name: /Repo Health/i })[0]);
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /Copy JSON Report/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Copy JSON Report/i }));
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('status')).toHaveTextContent(
+        /JSON audit report copied to clipboard/i,
+      );
+    });
+
+    const exported = JSON.parse(writeText.mock.calls[0][0] as string) as Record<string, unknown>;
+    expect(exported.fullName).toBe(MOCK_HEALTH_REPORT.fullName);
+    expect(exported.score).toBe(MOCK_HEALTH_REPORT.score);
+    expect(exported.grade).toBe(MOCK_HEALTH_REPORT.grade);
+    expect(exported.indicators).toEqual(MOCK_HEALTH_REPORT.indicators);
+    expect(exported.recommendations).toEqual(MOCK_HEALTH_REPORT.recommendations);
+    expect(exported.fetchedAt).toBe(MOCK_HEALTH_REPORT.fetchedAt);
+  });
 });
