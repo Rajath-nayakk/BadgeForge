@@ -99,21 +99,48 @@ export async function handleApiRequest(request: Request, env: EnvBindings = {}):
 
       const bypassCache = url.searchParams.get('refresh') === '1';
       if (!bypassCache) {
-        const cached = await getCachedProfile(env, username);
+        const cached = await getCachedProfile(env, username, false);
         if (cached) {
           return jsonResponse(cached, 200, {
             ...rateHeaders,
-            'Cache-Control': 'public, max-age=120',
+            'Cache-Control': 'public, max-age=180',
+            'X-BadgeForge-Cache': 'hit',
           });
         }
       }
 
-      const analytics = await fetchGitHubProfileAnalytics(username, env.GITHUB_TOKEN);
-      await setCachedProfile(env, username, analytics, 600);
-      return jsonResponse(analytics, 200, {
-        ...rateHeaders,
-        'Cache-Control': 'public, max-age=120',
-      });
+      try {
+        const analytics = await fetchGitHubProfileAnalytics(username, env.GITHUB_TOKEN);
+        await setCachedProfile(env, username, analytics, 900);
+        return jsonResponse(analytics, 200, {
+          ...rateHeaders,
+          'Cache-Control': 'public, max-age=180',
+          'X-BadgeForge-Cache': 'miss',
+        });
+      } catch (err) {
+        if (err instanceof GitHubApiError && (err.status === 429 || err.status >= 500)) {
+          const stale = await getCachedProfile(env, username, true);
+          if (stale) {
+            return jsonResponse(
+              {
+                ...stale,
+                cached: true,
+                warnings: [
+                  ...stale.warnings,
+                  `Showing stale cached snapshot saved at ${stale.fetchedAt} because GitHub API returned HTTP ${err.status}.`,
+                ],
+              },
+              200,
+              {
+                ...rateHeaders,
+                'Cache-Control': 'public, max-age=60',
+                'X-BadgeForge-Cache': 'stale-fallback',
+              },
+            );
+          }
+        }
+        throw err;
+      }
     }
 
     // GET /api/repo/:owner/:repo/health

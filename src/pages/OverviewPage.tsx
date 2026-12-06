@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   Copy,
   ExternalLink,
+  FileCode2,
   GitFork,
   GitPullRequest,
   RefreshCw,
@@ -17,6 +18,7 @@ import { useAppContext } from '../client/AppContext';
 import { AchievementCard } from '../components/AchievementCard';
 import { AchievementDetailModal } from '../components/AchievementDetailModal';
 import { ContributionHeatmap } from '../components/ContributionHeatmap';
+import { buildReadmeProgressCard, computeContributionInsights } from '../engines/analyticsHelpers';
 import type { EvaluatedAchievement } from '../shared/types';
 
 export function OverviewPage() {
@@ -24,6 +26,7 @@ export function OverviewPage() {
   const [selectedAchievement, setSelectedAchievement] = useState<EvaluatedAchievement | null>(null);
   const [repoPage, setRepoPage] = useState(1);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedCard, setCopiedCard] = useState(false);
 
   if (loading && !analytics) {
     return (
@@ -79,6 +82,18 @@ export function OverviewPage() {
       // Clipboard fallback unavailable
     }
   };
+
+  const copyReadmeCard = async () => {
+    try {
+      await navigator.clipboard.writeText(buildReadmeProgressCard(analytics, evaluations));
+      setCopiedCard(true);
+      setTimeout(() => setCopiedCard(false), 1800);
+    } catch {
+      // Clipboard fallback unavailable
+    }
+  };
+
+  const insights = computeContributionInsights(heatmap);
 
   const kpis = [
     {
@@ -181,6 +196,18 @@ export function OverviewPage() {
           </button>
           <button
             type="button"
+            onClick={() => void copyReadmeCard()}
+            className="inline-flex items-center gap-1.5 rounded-lg bf-elevated px-3 py-2 text-xs font-medium hover:border-cyan-500/40"
+          >
+            {copiedCard ? (
+              <Copy className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+            ) : (
+              <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            {copiedCard ? 'README Card Copied' : 'Copy README Card'}
+          </button>
+          <button
+            type="button"
             onClick={() => void loadProfile(user.login, true)}
             disabled={loading}
             className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400 disabled:opacity-50"
@@ -217,12 +244,26 @@ export function OverviewPage() {
       {/* Contribution Heatmap + Language Chart */}
       <section className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 min-w-0 rounded-2xl bf-card p-5 space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold">Contribution Activity Heatmap</h2>
               <p className="text-xs bf-muted">
                 Last 26 weeks ({stats.totalContributionsLastYear} tracked events / contributions)
               </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <span className="rounded-md bf-elevated px-2.5 py-1 font-mono">
+                Streak: {insights.currentStreak}d
+              </span>
+              <span className="rounded-md bf-elevated px-2.5 py-1 font-mono">
+                Best: {insights.longestStreak}d
+              </span>
+              <span className="rounded-md bf-elevated px-2.5 py-1 font-mono">
+                Active: {insights.activeDays}d
+              </span>
+              <span className="rounded-md bf-elevated px-2.5 py-1 font-mono">
+                Avg/wk: {insights.weeklyAverage}
+              </span>
             </div>
           </div>
           <ContributionHeatmap days={heatmap} />
