@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/server/cacheandratelimit.ts","./src/server/githubclient.ts","./src/server/router.ts","./src/server/validation.ts","./src/shared/types.ts","./src/worker/index.ts","./functions/api/[[route]].ts","./tests/setup.ts","./tests/integration/workerapi.test.ts"],"version":"5.9.3"}
