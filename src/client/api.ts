@@ -44,10 +44,7 @@ export async function getProfileAnalytics(
   );
 }
 
-export async function getRepoHealthReport(
-  owner: string,
-  repo: string,
-): Promise<RepoHealthReport> {
+export async function getRepoHealthReport(owner: string, repo: string): Promise<RepoHealthReport> {
   return requestJson<RepoHealthReport>(
     `/api/repo/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/health`,
   );

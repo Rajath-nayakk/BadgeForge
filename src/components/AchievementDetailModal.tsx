@@ -59,7 +59,9 @@ export function AchievementDetailModal({
           <div className="rounded-xl bf-elevated p-3.5">
             <p className="bf-muted font-medium">Status & Evidence</p>
             <p className="mt-1 font-semibold">{item.verificationLabel}</p>
-            <p className="mt-1 bf-muted">Evaluated: {new Date(item.evaluatedAt).toLocaleString()}</p>
+            <p className="mt-1 bf-muted">
+              Evaluated: {new Date(item.evaluatedAt).toLocaleString()}
+            </p>
           </div>
           <div className="rounded-xl bf-elevated p-3.5">
             <p className="bf-muted font-medium">Eligibility Rule</p>
@@ -77,14 +79,13 @@ export function AchievementDetailModal({
             <h3 className="text-sm font-semibold mb-2">Tiers</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {definition.tiers.map((t) => {
-                const met = item.currentValue >= t.threshold && item.verificationStatus !== 'manual-check';
+                const met =
+                  item.currentValue >= t.threshold && item.verificationStatus !== 'manual-check';
                 return (
                   <div
                     key={t.tier}
                     className={`rounded-lg p-3 border text-xs ${
-                      met
-                        ? 'border-emerald-500/40 bg-emerald-500/10'
-                        : 'bf-elevated'
+                      met ? 'border-emerald-500/40 bg-emerald-500/10' : 'bf-elevated'
                     }`}
                   >
                     <p className="font-bold">{t.tier}</p>

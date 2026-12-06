@@ -216,13 +216,13 @@ describe('BadgeForge Dashboard UI', () => {
       if (url.includes('/api/repo/') && url.includes('/health')) {
         return new Response(JSON.stringify(MOCK_HEALTH_REPORT), { status: 200 });
       }
-      if (url.includes('/api/community/leaderboard')) {
+      if (url.includes('/api/leaderboard')) {
         return new Response(JSON.stringify(MOCK_LEADERBOARD), { status: 200 });
       }
-      if (url.includes('/api/community/showcase')) {
+      if (url.includes('/api/showcase')) {
         return new Response(JSON.stringify(MOCK_SHOWCASE), { status: 200 });
       }
-      if (url.includes('/api/oss/discover')) {
+      if (url.includes('/api/discover')) {
         return new Response(JSON.stringify(MOCK_OSS), { status: 200 });
       }
       return new Response(JSON.stringify({ error: 'Not mocked' }), { status: 404 });

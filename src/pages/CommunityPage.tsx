@@ -124,9 +124,7 @@ export function CommunityPage() {
     navigate('/');
   };
 
-  const filteredShowcase = onlySeekingHelp
-    ? showcase.filter((item) => item.seekingHelp)
-    : showcase;
+  const filteredShowcase = onlySeekingHelp ? showcase.filter((item) => item.seekingHelp) : showcase;
 
   return (
     <div className="space-y-6">
@@ -171,7 +169,8 @@ export function CommunityPage() {
           <section className="rounded-2xl bf-card p-5 space-y-3">
             <h2 className="text-base font-semibold">Join the Opt-In Developer Leaderboard</h2>
             <p className="text-xs bf-muted">
-              Only explicitly submitted public GitHub usernames appear here. Counts reflect estimated eligible badges from public GitHub API activity.
+              Only explicitly submitted public GitHub usernames appear here. Counts reflect
+              estimated eligible badges from public GitHub API activity.
             </p>
             <form onSubmit={handleOptIn} className="flex flex-col sm:flex-row gap-3">
               <label htmlFor="lb-username" className="sr-only">
@@ -211,7 +210,8 @@ export function CommunityPage() {
               <div className="p-6 text-sm bf-muted">Loading leaderboard…</div>
             ) : entries.length === 0 ? (
               <div className="p-8 text-center text-sm bf-muted">
-                No developers have opted in yet. Add a public GitHub username above to start the board.
+                No developers have opted in yet. Add a public GitHub username above to start the
+                board.
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -402,10 +402,12 @@ export function CommunityPage() {
           <div className="rounded-2xl bf-card p-5 space-y-3">
             <h2 className="text-base font-semibold">BadgeForge Project Discussions</h2>
             <p className="text-sm bf-muted leading-relaxed">
-              Ask technical questions, propose new achievement data updates, or share open-source collaboration threads inside BadgeForge Discussions.
+              Ask technical questions, propose new achievement data updates, or share open-source
+              collaboration threads inside BadgeForge Discussions.
             </p>
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-              Important accuracy note: Project-level GitHub Discussions with Q&amp;A accepted answers count toward Galaxy Brain. Threads inside{' '}
+              Important accuracy note: Project-level GitHub Discussions with Q&amp;A accepted
+              answers count toward Galaxy Brain. Threads inside{' '}
               <code>github.com/orgs/community</code> do not qualify.
             </div>
             <div className="flex flex-wrap gap-2 pt-1">

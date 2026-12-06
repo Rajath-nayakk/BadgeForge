@@ -8,15 +8,31 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     shortTagline: 'Opened and merged pull requests',
     description:
       'Awarded for opening pull requests that are successfully merged into repositories across GitHub.',
-    eligibilitySummary: 'Merged pull requests authored by commits linked to your verified GitHub email.',
+    eligibilitySummary:
+      'Merged pull requests authored by commits linked to your verified GitHub email.',
     officialRuleNote:
       'GitHub documents Pull Shark for merged PRs; tier numbers below are widely documented community-reported thresholds and background indexing may take 24-72 hours.',
     metricUnit: 'merged PRs',
     tiers: [
       { tier: 'Default', threshold: 2, thresholdType: 'community-reported', label: '2 merged PRs' },
-      { tier: 'Bronze', threshold: 16, thresholdType: 'community-reported', label: '16 merged PRs' },
-      { tier: 'Silver', threshold: 128, thresholdType: 'community-reported', label: '128 merged PRs' },
-      { tier: 'Gold', threshold: 1024, thresholdType: 'community-reported', label: '1,024 merged PRs' },
+      {
+        tier: 'Bronze',
+        threshold: 16,
+        thresholdType: 'community-reported',
+        label: '16 merged PRs',
+      },
+      {
+        tier: 'Silver',
+        threshold: 128,
+        thresholdType: 'community-reported',
+        label: '128 merged PRs',
+      },
+      {
+        tier: 'Gold',
+        threshold: 1024,
+        thresholdType: 'community-reported',
+        label: '1,024 merged PRs',
+      },
     ],
     sources: [
       {
@@ -42,10 +58,30 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
       'Requires genuine human collaboration; both commits/trailers must resolve to valid GitHub accounts.',
     metricUnit: 'co-authored merged PRs',
     tiers: [
-      { tier: 'Default', threshold: 1, thresholdType: 'community-reported', label: '1 co-authored PR' },
-      { tier: 'Bronze', threshold: 10, thresholdType: 'community-reported', label: '10 co-authored PRs' },
-      { tier: 'Silver', threshold: 24, thresholdType: 'community-reported', label: '24 co-authored PRs' },
-      { tier: 'Gold', threshold: 48, thresholdType: 'community-reported', label: '48 co-authored PRs' },
+      {
+        tier: 'Default',
+        threshold: 1,
+        thresholdType: 'community-reported',
+        label: '1 co-authored PR',
+      },
+      {
+        tier: 'Bronze',
+        threshold: 10,
+        thresholdType: 'community-reported',
+        label: '10 co-authored PRs',
+      },
+      {
+        tier: 'Silver',
+        threshold: 24,
+        thresholdType: 'community-reported',
+        label: '24 co-authored PRs',
+      },
+      {
+        tier: 'Gold',
+        threshold: 48,
+        thresholdType: 'community-reported',
+        label: '48 co-authored PRs',
+      },
     ],
     sources: [
       {
@@ -67,10 +103,30 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
       'Important: GitHub disabled achievement qualification inside github.com/orgs/community discussions. Answer Q&As on individual project repositories instead.',
     metricUnit: 'accepted answers',
     tiers: [
-      { tier: 'Default', threshold: 2, thresholdType: 'community-reported', label: '2 accepted answers' },
-      { tier: 'Bronze', threshold: 8, thresholdType: 'community-reported', label: '8 accepted answers' },
-      { tier: 'Silver', threshold: 16, thresholdType: 'community-reported', label: '16 accepted answers' },
-      { tier: 'Gold', threshold: 32, thresholdType: 'community-reported', label: '32 accepted answers' },
+      {
+        tier: 'Default',
+        threshold: 2,
+        thresholdType: 'community-reported',
+        label: '2 accepted answers',
+      },
+      {
+        tier: 'Bronze',
+        threshold: 8,
+        thresholdType: 'community-reported',
+        label: '8 accepted answers',
+      },
+      {
+        tier: 'Silver',
+        threshold: 16,
+        thresholdType: 'community-reported',
+        label: '16 accepted answers',
+      },
+      {
+        tier: 'Gold',
+        threshold: 32,
+        thresholdType: 'community-reported',
+        label: '32 accepted answers',
+      },
     ],
     sources: [
       {
@@ -86,7 +142,8 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     shortTagline: 'Owned a repository that earned stars',
     description:
       'Awarded when a repository you own reaches progressive public star milestones through developer adoption.',
-    eligibilitySummary: 'Own an original public repository receiving genuine stars from community users.',
+    eligibilitySummary:
+      'Own an original public repository receiving genuine stars from community users.',
     officialRuleNote:
       'Stars on your highest-starred owned repository determine your Starstruck tier.',
     metricUnit: 'stars on top owned repo',
@@ -115,7 +172,9 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
       'Single-tier achievement (x1 only). Because GitHub API timestamps are not directly mapped as a badge API, verify on your GitHub profile Achievements tab.',
     metricUnit: 'qualifying fast close',
     singleTier: true,
-    tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Close within 5 min' }],
+    tiers: [
+      { tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Close within 5 min' },
+    ],
     sources: [
       {
         label: 'Community Achievements Reference',
@@ -135,7 +194,14 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
       'Community testing shows solo self-merges with 0 requested reviewers frequently fail to trigger YOLO; requesting a teammate review and merging where permitted (without bypassing branch protection) is the standard collaborative path.',
     metricUnit: 'qualifying unreviewed merge',
     singleTier: true,
-    tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'community-reported', label: 'Unreviewed merge' }],
+    tiers: [
+      {
+        tier: 'Default',
+        threshold: 1,
+        thresholdType: 'community-reported',
+        label: 'Unreviewed merge',
+      },
+    ],
     sources: [
       {
         label: 'Community Achievements Reference',
@@ -150,11 +216,15 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     shortTagline: 'Publicly sponsored a maintainer via GitHub Sponsors',
     description:
       'Single-tier achievement awarded when you sponsor an open-source maintainer or organization through GitHub Sponsors with public visibility enabled.',
-    eligibilitySummary: 'One-time or monthly GitHub Sponsors contribution with public profile visibility.',
-    officialRuleNote: 'Requires real financial payment; private sponsorships do not unlock the badge.',
+    eligibilitySummary:
+      'One-time or monthly GitHub Sponsors contribution with public profile visibility.',
+    officialRuleNote:
+      'Requires real financial payment; private sponsorships do not unlock the badge.',
     metricUnit: 'public sponsorships',
     singleTier: true,
-    tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Public sponsorship' }],
+    tiers: [
+      { tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Public sponsorship' },
+    ],
     sources: [
       {
         label: 'GitHub Docs — Sponsoring an open source contributor',
@@ -171,13 +241,14 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
       'Official GitHub profile highlight for developers building integrations, apps, or services powered by the GitHub REST or GraphQL APIs.',
     eligibilitySummary:
       'Active GitHub account + real API integration (such as BadgeForge) + public support email + Registered Developer Agreement acceptance.',
-    officialRuleNote: 'Profile Highlight badge; requires manual agreement acceptance at github.com/developer/register.',
+    officialRuleNote:
+      'Profile Highlight badge; requires manual agreement acceptance at github.com/developer/register.',
     metricUnit: 'registration checklist',
     singleTier: true,
-    tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Registered Member' }],
-    sources: [
-      { label: 'GitHub Developer Program', url: 'https://github.com/developer/register' },
+    tiers: [
+      { tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Registered Member' },
     ],
+    sources: [{ label: 'GitHub Developer Program', url: 'https://github.com/developer/register' }],
   },
   {
     id: 'campus-expert',
@@ -186,14 +257,16 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     shortTagline: 'Student community leader & academic program',
     description:
       'Training and leadership program for verified university students (requires Student Developer Pack, age 18+, >1 year before graduation, application & video resume).',
-    eligibilitySummary: 'Verified student status via GitHub Education + seasonal application cohort.',
-    officialRuleNote: 'Manual verification through GitHub Education; separate from automated activity achievements.',
+    eligibilitySummary:
+      'Verified student status via GitHub Education + seasonal application cohort.',
+    officialRuleNote:
+      'Manual verification through GitHub Education; separate from automated activity achievements.',
     metricUnit: 'verification status',
     singleTier: true,
-    tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Accepted Cohort Member' }],
-    sources: [
-      { label: 'GitHub Campus Experts', url: 'https://education.github.com/experts' },
+    tiers: [
+      { tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Accepted Cohort Member' },
     ],
+    sources: [{ label: 'GitHub Campus Experts', url: 'https://education.github.com/experts' }],
   },
   {
     id: 'arctic-code-vault',
@@ -208,9 +281,7 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     singleTier: true,
     tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Archived' }],
     retiredNote: 'Retired — awarded only for the Feb 2, 2020 archive.',
-    sources: [
-      { label: 'GitHub Archive Program', url: 'https://archiveprogram.github.com/' },
-    ],
+    sources: [{ label: 'GitHub Archive Program', url: 'https://archiveprogram.github.com/' }],
   },
   {
     id: 'mars-2020',
@@ -225,9 +296,7 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
     singleTier: true,
     tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'official', label: 'Archived' }],
     retiredNote: 'Retired — one-time NASA JPL Ingenuity recognition.',
-    sources: [
-      { label: 'GitHub Mars 2020 Announcement', url: 'https://github.blog/' },
-    ],
+    sources: [{ label: 'GitHub Mars 2020 Announcement', url: 'https://github.blog/' }],
   },
   {
     id: 'unreleased-experimental',
@@ -241,7 +310,9 @@ export const ACHIEVEMENT_CATALOG: AchievementDefinition[] = [
       'BadgeForge tracks this transparently so developers do not chase unobtainable reaction or multi-repo badges.',
     metricUnit: 'status',
     singleTier: true,
-    tiers: [{ tier: 'Default', threshold: 1, thresholdType: 'community-reported', label: 'Not Active' }],
+    tiers: [
+      { tier: 'Default', threshold: 1, thresholdType: 'community-reported', label: 'Not Active' },
+    ],
     retiredNote: 'Unreleased experimental assets — cannot be earned.',
     sources: [
       {

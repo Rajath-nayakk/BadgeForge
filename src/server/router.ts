@@ -27,7 +27,11 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
-function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
+function jsonResponse(
+  body: unknown,
+  status = 200,
+  extraHeaders: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...SECURITY_HEADERS, ...extraHeaders },
@@ -97,13 +101,19 @@ export async function handleApiRequest(request: Request, env: EnvBindings = {}):
       if (!bypassCache) {
         const cached = await getCachedProfile(env, username);
         if (cached) {
-          return jsonResponse(cached, 200, { ...rateHeaders, 'Cache-Control': 'public, max-age=120' });
+          return jsonResponse(cached, 200, {
+            ...rateHeaders,
+            'Cache-Control': 'public, max-age=120',
+          });
         }
       }
 
       const analytics = await fetchGitHubProfileAnalytics(username, env.GITHUB_TOKEN);
       await setCachedProfile(env, username, analytics, 600);
-      return jsonResponse(analytics, 200, { ...rateHeaders, 'Cache-Control': 'public, max-age=120' });
+      return jsonResponse(analytics, 200, {
+        ...rateHeaders,
+        'Cache-Control': 'public, max-age=120',
+      });
     }
 
     // GET /api/repo/:owner/:repo/health
@@ -112,7 +122,11 @@ export async function handleApiRequest(request: Request, env: EnvBindings = {}):
       const owner = decodeURIComponent(repoHealthMatch[1] || '').trim();
       const repo = decodeURIComponent(repoHealthMatch[2] || '').trim();
       if (!isValidGitHubUsername(owner) || !isValidRepoSegment(repo)) {
-        return jsonResponse({ error: 'Invalid GitHub owner or repository name.' }, 400, rateHeaders);
+        return jsonResponse(
+          { error: 'Invalid GitHub owner or repository name.' },
+          400,
+          rateHeaders,
+        );
       }
       const report = await analyzeRepoHealth(owner, repo, env.GITHUB_TOKEN);
       return jsonResponse(report, 200, { ...rateHeaders, 'Cache-Control': 'public, max-age=300' });
@@ -299,7 +313,11 @@ export async function handleApiRequest(request: Request, env: EnvBindings = {}):
       if (method === 'POST') {
         let body: { repo?: string; collabNote?: string; seekingHelp?: boolean };
         try {
-          body = (await request.json()) as { repo?: string; collabNote?: string; seekingHelp?: boolean };
+          body = (await request.json()) as {
+            repo?: string;
+            collabNote?: string;
+            seekingHelp?: boolean;
+          };
         } catch {
           return jsonResponse({ error: 'Invalid JSON request body.' }, 400, rateHeaders);
         }
@@ -366,7 +384,11 @@ export async function handleApiRequest(request: Request, env: EnvBindings = {}):
     return jsonResponse({ error: `Not found: ${method} ${path}` }, 404, rateHeaders);
   } catch (err) {
     if (err instanceof GitHubApiError) {
-      return jsonResponse({ error: err.message, rateLimit: err.rateLimit }, err.status, rateHeaders);
+      return jsonResponse(
+        { error: err.message, rateLimit: err.rateLimit },
+        err.status,
+        rateHeaders,
+      );
     }
     return jsonResponse(
       { error: err instanceof Error ? err.message : 'Internal server error' },

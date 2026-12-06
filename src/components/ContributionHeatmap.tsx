@@ -65,7 +65,8 @@ export function ContributionHeatmap({ days }: { days: ContributionDay[] }) {
         <span>
           {hovered ? (
             <>
-              <strong className="text-cyan-400">{hovered.date}</strong>: {hovered.count} activity event(s)
+              <strong className="text-cyan-400">{hovered.date}</strong>: {hovered.count} activity
+              event(s)
             </>
           ) : (
             'Hover or focus any square to inspect daily activity.'

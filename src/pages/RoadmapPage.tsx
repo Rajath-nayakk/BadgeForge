@@ -32,7 +32,8 @@ export function RoadmapPage() {
           Personalized Achievement Roadmap
         </h1>
         <p className="text-sm bf-muted mt-1">
-          Prioritized, legitimate engineering actions for <span className="font-mono text-cyan-400">@{roadmap.username}</span>.
+          Prioritized, legitimate engineering actions for{' '}
+          <span className="font-mono text-cyan-400">@{roadmap.username}</span>.
         </p>
       </div>
 
@@ -116,7 +117,9 @@ export function RoadmapPage() {
             Repository Improvement Opportunities
           </h2>
           {roadmap.repoImprovements.length === 0 ? (
-            <p className="text-xs bf-muted">Your top owned repositories already include licenses, topics, and Discussions.</p>
+            <p className="text-xs bf-muted">
+              Your top owned repositories already include licenses, topics, and Discussions.
+            </p>
           ) : (
             <div className="divide-y bf-border">
               {roadmap.repoImprovements.map((item) => (
