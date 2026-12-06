@@ -74,6 +74,7 @@ export async function checkRateLimit(
 export async function getCachedProfile(
   env: EnvBindings,
   username: string,
+  allowStale = false,
 ): Promise<GitHubProfileAnalytics | null> {
   const key = username.toLowerCase();
   const nowSec = Math.floor(Date.now() / 1000);
@@ -85,7 +86,7 @@ export async function getCachedProfile(
       )
         .bind(key)
         .first<{ payload_json: string; expires_at: number }>();
-      if (row && row.expires_at > nowSec) {
+      if (row && (allowStale || row.expires_at > nowSec)) {
         const parsed = JSON.parse(row.payload_json) as GitHubProfileAnalytics;
         return { ...parsed, cached: true };
       }
@@ -95,10 +96,18 @@ export async function getCachedProfile(
   }
 
   const mem = memoryProfileCache.get(key);
-  if (mem && mem.expiresAt > nowSec) {
+  if (mem && (allowStale || mem.expiresAt > nowSec)) {
     return { ...mem.payload, cached: true };
   }
   return null;
+}
+
+export async function expireCachedProfileForTest(username: string): Promise<void> {
+  const key = username.toLowerCase();
+  const existing = memoryProfileCache.get(key);
+  if (existing) {
+    memoryProfileCache.set(key, { expiresAt: 0, payload: existing.payload });
+  }
 }
 
 export async function setCachedProfile(

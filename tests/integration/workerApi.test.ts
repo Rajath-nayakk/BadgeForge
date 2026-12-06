@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearMemoryCachesForTest } from '../../src/server/cacheAndRateLimit';
+import {
+  clearMemoryCachesForTest,
+  expireCachedProfileForTest,
+  setCachedProfile,
+} from '../../src/server/cacheAndRateLimit';
 import { handleApiRequest } from '../../src/server/router';
 
 describe('BadgeForge Worker API integration (mocked upstream GitHub)', () => {
@@ -125,6 +129,73 @@ describe('BadgeForge Worker API integration (mocked upstream GitHub)', () => {
     const secondJson = (await second.json()) as { cached: boolean };
     expect(secondJson.cached).toBe(true);
     expect(fetchMock.mock.calls.length).toBe(callCountAfterFirst);
+  });
+
+  it('serves stale cached profile snapshot with warning when GitHub API returns 403 rate limit', async () => {
+    await setCachedProfile(
+      {},
+      'rajath-nayakk',
+      {
+        user: {
+          login: 'Rajath-nayakk',
+          name: 'Rajath Nayak',
+          avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+          bio: null,
+          company: null,
+          location: null,
+          blog: null,
+          htmlUrl: 'https://github.com/Rajath-nayakk',
+          publicRepos: 10,
+          publicGists: 0,
+          followers: 5,
+          following: 2,
+          createdAt: '2022-01-01T00:00:00Z',
+        },
+        stats: {
+          totalStars: 12,
+          maxRepoStars: 5,
+          totalForks: 2,
+          mergedPrsCount: 23,
+          externalMergedPrsCount: 1,
+          openIssuesCount: 0,
+          closedIssuesCount: 1,
+          totalContributionsLastYear: 90,
+          discussionCommentsCount: null,
+          acceptedAnswersCount: null,
+          coAuthoredMergedPrsKnown: null,
+        },
+        languages: [],
+        repos: [],
+        recentMergedPrs: [],
+        heatmap: [],
+        dataSource: 'github-rest-fallback',
+        warnings: [],
+        rateLimit: { limit: 60, remaining: 50, resetAt: null, authenticated: false },
+        cached: false,
+        fetchedAt: '2026-12-06T05:00:00Z',
+      },
+      60,
+    );
+    await expireCachedProfileForTest('rajath-nayakk');
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        return new Response(JSON.stringify({ message: 'API rate limit exceeded' }), {
+          status: 403,
+          headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-limit': '60' },
+        });
+      }),
+    );
+
+    const res = await handleApiRequest(
+      new Request('https://badgeforge.test/api/profile/Rajath-nayakk'),
+    );
+    expect(res.status).toBe(200);
+    expect(res.headers.get('X-BadgeForge-Cache')).toBe('stale-fallback');
+    const json = (await res.json()) as { cached: boolean; warnings: string[] };
+    expect(json.cached).toBe(true);
+    expect(json.warnings.some((w) => w.includes('stale cached snapshot'))).toBe(true);
   });
 
   it('rejects malformed opt-in leaderboard POST payloads', async () => {

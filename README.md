@@ -59,7 +59,7 @@ npm run build
 npm run cf:dev
 ```
 
-For environment variables (`GITHUB_TOKEN` optional server-side secret) and production setup, see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
+For environment variables (`GITHUB_TOKEN` optional server-side secret) and production setup, see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md). Community promotion and README share templates are in [docs/LAUNCH_KIT.md](./docs/LAUNCH_KIT.md).
 
 ## Testing & Verification
 
