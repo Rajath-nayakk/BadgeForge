@@ -4,9 +4,11 @@ import type { EvaluatedAchievement } from '../shared/types';
 
 export function AchievementDetailModal({
   item,
+  username,
   onClose,
 }: {
   item: EvaluatedAchievement | null;
+  username?: string;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -109,19 +111,32 @@ export function AchievementDetailModal({
           </ul>
         </div>
 
-        <div className="border-t bf-border pt-3 flex flex-wrap gap-3 text-xs">
-          {definition.sources.map((s) => (
+        <div className="border-t bf-border pt-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap gap-3">
+            {definition.sources.map((s) => (
+              <a
+                key={s.url}
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-cyan-400 hover:underline"
+              >
+                {s.label}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          {username && definition.category !== 'retired' && (
             <a
-              key={s.url}
-              href={s.url}
+              href={`https://github.com/${encodeURIComponent(username)}?tab=achievements`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-cyan-400 hover:underline"
+              className="inline-flex items-center gap-1 rounded-lg bf-elevated px-3 py-1.5 font-medium text-cyan-300 hover:border-cyan-400/50 transition"
             >
-              {s.label}
+              Verify on GitHub Profile
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
-          ))}
+          )}
         </div>
       </div>
     </div>

@@ -425,6 +425,7 @@ export function OverviewPage() {
 
       <AchievementDetailModal
         item={selectedAchievement}
+        username={user.login}
         onClose={() => setSelectedAchievement(null)}
       />
     </div>

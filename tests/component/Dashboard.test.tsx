@@ -245,6 +245,11 @@ describe('BadgeForge Dashboard UI', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
+      const verifyLink = screen.getByRole('link', { name: /Verify on GitHub Profile/i });
+      expect(verifyLink).toHaveAttribute(
+        'href',
+        'https://github.com/Rajath-nayakk?tab=achievements',
+      );
     });
 
     fireEvent.keyDown(document, { key: 'Escape' });

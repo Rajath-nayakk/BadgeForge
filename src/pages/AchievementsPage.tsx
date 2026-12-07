@@ -93,7 +93,11 @@ export function AchievementsPage() {
         </div>
       )}
 
-      <AchievementDetailModal item={selected} onClose={() => setSelected(null)} />
+      <AchievementDetailModal
+        item={selected}
+        username={analytics?.user.login}
+        onClose={() => setSelected(null)}
+      />
     </div>
   );
 }

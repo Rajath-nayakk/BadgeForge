@@ -4,6 +4,24 @@ All notable changes to **BadgeForge** will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Direct **Verify on GitHub Profile** deep link inside `AchievementDetailModal` (`https://github.com/<user>?tab=achievements`).
+
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- **Stale-While-Error Cache Resilience (`PR #7`)**: Fall back cleanly to the last persisted D1 or memory profile snapshot (`X-BadgeForge-Cache: stale-fallback`) with a visible warning if GitHub returns HTTP `429` or `5xx`.
+- **Contribution Streak & Velocity Insights (`PR #7`)**: Added `computeContributionInsights` displaying `Streak`, `Best`, `Active`, and `Avg/wk` metrics in `OverviewPage`.
+- **Discoverability & Social Previews (`PR #7`)**: Added **Copy README Card** Markdown exporter, `public/og-card.svg`, OpenGraph/Twitter meta tags, and `docs/LAUNCH_KIT.md`.
+
+### Fixed
+
+- **Mobile Horizontal Overflow (`PR #6`)**: Constrained flex/grid cards with `min-w-0` so 26-week SVG heatmaps scroll cleanly inside mobile viewports (`390px` width).
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
