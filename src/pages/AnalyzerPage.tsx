@@ -56,12 +56,27 @@ function buildMarkdownReport(report: RepoHealthReport): string {
   return lines.join('\n');
 }
 
+function buildJsonReport(report: RepoHealthReport): string {
+  return JSON.stringify(
+    {
+      fullName: report.fullName,
+      score: report.score,
+      grade: report.grade,
+      indicators: report.indicators,
+      recommendations: report.recommendations,
+      fetchedAt: report.fetchedAt,
+    },
+    null,
+    2,
+  );
+}
+
 export function AnalyzerPage() {
   const [repoInput, setRepoInput] = useState('Rajath-nayakk/DimensionX');
   const [report, setReport] = useState<RepoHealthReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [copiedReport, setCopiedReport] = useState(false);
+  const [copiedFormat, setCopiedFormat] = useState<'markdown' | 'json' | null>(null);
 
   const analyzeRepo = useCallback(async (raw: string) => {
     const parsed = parseOwnerRepoInput(raw);
@@ -92,12 +107,13 @@ export function AnalyzerPage() {
     void analyzeRepo(repoInput);
   };
 
-  const handleCopyMarkdown = async () => {
+  const handleCopyReport = async (format: 'markdown' | 'json') => {
     if (!report) return;
     try {
-      await navigator.clipboard.writeText(buildMarkdownReport(report));
-      setCopiedReport(true);
-      setTimeout(() => setCopiedReport(false), 2000);
+      const text = format === 'json' ? buildJsonReport(report) : buildMarkdownReport(report);
+      await navigator.clipboard.writeText(text);
+      setCopiedFormat(format);
+      setTimeout(() => setCopiedFormat((prev) => (prev === format ? null : prev)), 2000);
     } catch {
       // Ignore clipboard failure
     }
@@ -221,14 +237,31 @@ export function AnalyzerPage() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => void handleCopyMarkdown()}
-              className="rounded-lg bf-elevated px-3.5 py-2 text-xs font-medium inline-flex items-center gap-1.5 hover:border-cyan-400/50 transition self-start lg:self-center cursor-pointer"
-            >
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-              {copiedReport ? 'Copied Markdown' : 'Copy Markdown Report'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
+              <button
+                type="button"
+                onClick={() => void handleCopyReport('markdown')}
+                className="rounded-lg bf-elevated px-3.5 py-2 text-xs font-medium inline-flex items-center gap-1.5 hover:border-cyan-400/50 transition cursor-pointer"
+              >
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                {copiedFormat === 'markdown' ? 'Copied Markdown' : 'Copy Markdown Report'}
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopyReport('json')}
+                className="rounded-lg bf-elevated px-3.5 py-2 text-xs font-medium inline-flex items-center gap-1.5 hover:border-cyan-400/50 transition cursor-pointer"
+              >
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                {copiedFormat === 'json' ? 'Copied JSON' : 'Copy JSON Report'}
+              </button>
+              <span role="status" aria-live="polite" className="sr-only">
+                {copiedFormat === 'json'
+                  ? 'JSON audit report copied to clipboard.'
+                  : copiedFormat === 'markdown'
+                    ? 'Markdown audit report copied to clipboard.'
+                    : ''}
+              </span>
+            </div>
           </section>
 
           <div className="grid lg:grid-cols-3 gap-6">
